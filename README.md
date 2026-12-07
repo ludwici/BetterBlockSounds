@@ -1,58 +1,71 @@
-# Better Block Sounds Fork
+<p>This is not an original mod. You can find the original Better Block Sounds mod by Ordana <a href="https://www.curseforge.com/minecraft/mc-mods/better-block-sounds">here</a>.</p>
 
-[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/better-block-sounds-fork)
+<p>Differences:</p>
 
-This is a fork of [Ordana's Better Block Sounds](https://www.curseforge.com/minecraft/mc-mods/better-block-sounds). It supports newer Minecraft versions and does not require Architectury API.
+<ul><li>Supports modern versions</li><li>No Architectury API dependency</li></ul>
 
-### Customize block sounds (2.0.0+)
+<p><img src="https://cf.way2muchnoise.eu/versions/1232054.svg" alt="versions"></p>
 
-Install [YetAnotherConfigLib](https://modrinth.com/mod/yacl) for the in-game editor. On NeoForge, open the mod's **Config** screen; on Fabric, install [Mod Menu](https://modrinth.com/mod/modmenu) as well and choose **Configure**. Both are optional.
+<h2>Configuration — New in 2.0.0</h2>
 
-- **Block Rules**: add, remove, and reorder rules for individual blocks and block tags.
-- **Manage Sound Types**: add, rename, and delete types, and preview the blocks using them.
-- **Vanilla Sound Types**: customize the original Minecraft sound types.
-- **Custom Sound Types**: set volume, pitch and sounds for breaking, stepping, placing, hitting, and falling.
+<p>Starting with <strong>version 2.0.0</strong>, Better Block Sounds Fork supports fully customizable block sounds. You can configure everything through an in-game editor or manually edit a JSON file.</p>
 
-Click **Save** to apply changes without restarting.
+<h3>In-Game Configuration (YACL)</h3>
 
-### Manual configuration
+<p>Install <a href="https://www.curseforge.com/linkout?remoteUrl=https%253a%252f%252fmodrinth.com%252fmod%252fyacl">YetAnotherConfigLib</a> (optional) for your Minecraft version and mod loader to enable the configuration screen.</p>
 
-The mod creates `config/bbsf/sounds.json` on first launch. A simplified example:
+<ul><li><strong>NeoForge:</strong> Open the Mods menu and select <strong>Config</strong> for Better Block Sounds Fork.</li><li><strong>Fabric:</strong> Install <a href="https://www.curseforge.com/linkout?remoteUrl=https%253a%252f%252fmodrinth.com%252fmod%252fmodmenu">Mod Menu</a> alongside YACL, then select <strong>Configure</strong>.</li></ul>
 
-```json
-{
-  "sound_types": {
-    "my_stone": {
-      "volume": 1.0,
-      "pitch": 0.9,
-      "break": "minecraft:block.deepslate.break",
-      "step": "minecraft:block.deepslate.step",
-      "place": "minecraft:block.deepslate.place",
-      "hit": "minecraft:block.deepslate.hit",
-      "fall": "minecraft:block.deepslate.fall"
-    }
-  },
-  "rules": [
-    { "target": "minecraft:stone", "sound_type": "my_stone" },
-    { "target": "#bbsf:stone_bricks", "sound_type": "my_stone" }
-  ]
-}
-```
+<p>The editor includes four sections:</p>
 
-A rule can target one block ID or a tag prefixed with `#`. If several rules match, the last one wins. Keep the existing entries you need. After editing, restart Minecraft or use `/bbsf reload` on Fabric.
+<ul><li><strong>Block Rules</strong> — Assign sound types to individual blocks or entire block tags. Add, remove, and reorder rules.</li><li><strong>Manage Sound Types</strong> — Create, rename, and delete sound types. Expand an entry to preview the blocks currently using that sound type.</li><li><strong>Vanilla Sound Types</strong> — Customize sound types based on Minecraft's original sounds.</li><li><strong>Custom Sound Types</strong> — Adjust custom sound definitions, including volume, pitch, breaking, stepping, placing, hitting, and falling sounds.</li></ul>
 
-Datapacks can extend the built-in tags. Existing configurations are preserved when updating. See [the configuration guide](https://github.com/ludwici/BetterBlockSounds/blob/1.21.1/SOUND_CONFIG.md) and [built-in tags](https://github.com/ludwici/BetterBlockSounds/tree/1.21.1/src/generated/resources/data/bbsf/tags/block) for examples.
+<p>Changes are applied when you click <strong>Save</strong>, without restarting Minecraft.</p>
 
-## Links and badges
+<p><strong>YACL and Mod Menu are optional.</strong> The mod works normally without them.</p>
 
-![versions](https://cf.way2muchnoise.eu/versions/1232054.svg)
+<h3>Manual Configuration</h3>
 
-![neoforge](https://github.com/thomasglasser/thomasglasser/blob/main/files/badges/cozy/supported/neoforge_64h.png?raw=true)
-![fabric](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_64h.png)
+<p>All settings are stored in:</p>
 
-[![patreon-singular](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_64h.png)](https://www.patreon.com/ludwici)
-[![kofi-singular](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular-alt_64h.png)](https://ko-fi.com/ludwici)
+<p><code>config/bbsf/sounds.json</code></p>
 
-Check my other mods:  
-[![carpet-variants](https://i.imgur.com/G1XpmL4.png)](https://www.curseforge.com/minecraft/mc-mods/carpet-variants)
-[![mob-loot-variants](https://i.imgur.com/n1X16BM.png)](https://www.curseforge.com/minecraft/mc-mods/mob-loot-variants)
+<p>This file is automatically generated when the mod starts for the first time.</p>
+
+<p>You can edit it with any text editor to create sound types and assign them to blocks.</p>
+
+<p>For example:</p>
+
+<pre>{&#10;  &quot;sound_types&quot;: {&#10;    &quot;my_stone&quot;: {&#10;      &quot;volume&quot;: 1.0,&#10;      &quot;pitch&quot;: 0.9,&#10;      &quot;break&quot;: &quot;minecraft:block.deepslate.break&quot;,&#10;      &quot;step&quot;: &quot;minecraft:block.deepslate.step&quot;,&#10;      &quot;place&quot;: &quot;minecraft:block.deepslate.place&quot;,&#10;      &quot;hit&quot;: &quot;minecraft:block.deepslate.hit&quot;,&#10;      &quot;fall&quot;: &quot;minecraft:block.deepslate.fall&quot;&#10;    }&#10;  },&#10;  &quot;rules&quot;: [&#10;    {&#10;      &quot;target&quot;: &quot;minecraft:stone&quot;,&#10;      &quot;sound_type&quot;: &quot;my_stone&quot;&#10;    },&#10;    {&#10;      &quot;target&quot;: &quot;#bbsf:stone_bricks&quot;,&#10;      &quot;sound_type&quot;: &quot;my_stone&quot;&#10;    }&#10;  ]&#10;}</pre>
+
+<p>This is a simplified example. When editing your configuration, keep any existing sound types and rules you still need.</p>
+
+<p>Rules support two types of targets:</p>
+
+<ul><li><code>minecraft:stone</code> — Applies a sound type to one specific block.</li><li><code>#bbsf:stone_bricks</code> — Applies a sound type to every block included in that tag.</li></ul>
+
+<p><strong>Rule order matters:</strong> if multiple rules match the same block, the last matching rule takes priority.</p>
+
+<p>After manually editing the file, restart Minecraft to apply your changes. On Fabric, you can also use <code>/bbsf reload</code>.</p>
+
+<h3>Block Tags</h3>
+
+<p>Block tag support is still available in 2.0.0. You can extend existing tags with additional vanilla or modded blocks using datapacks, or assign sounds directly to individual block IDs.</p>
+
+<p>Browse the <a href="https://github.com/ludwici/BetterBlockSounds/tree/1.21.1/src/generated/resources/data/bbsf/tags/block">built-in tags</a> for your Minecraft version:</p>
+
+<h3>Additional Information</h3>
+
+<p>Existing custom configurations are preserved when updating. You can continue using your previous sound settings and customize them further with the new editor.</p>
+
+<p>For more details and examples, see the <a href="https://github.com/ludwici/BetterBlockSounds/blob/1.21.1/SOUND_CONFIG.md">configuration documentation on GitHub</a>.</p>
+
+<p><img src="https://github.com/thomasglasser/thomasglasser/blob/main/files/badges/cozy/supported/neoforge_64h.png?raw=true" alt="neoforge"> <img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_64h.png" alt="fabric"></p>
+
+<p><a href="https://www.patreon.com/ludwici"><img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_64h.png" alt="patreon-singular"></a> <a href="https://www.curseforge.com/linkout?remoteUrl=https%253a%252f%252fko-fi.com%252fludwici"><img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular-alt_64h.png" alt="kofi-singular"></a></p>
+
+<p>My modpacks:<br><a href="https://www.curseforge.com/minecraft/modpacks/cobblewatch"><img src="https://i.postimg.cc/kg0VTRKw/Untitled-125.jpg" alt="cobblewatch"></a></p>
+
+<p>Check my other mods:</p>
+
+<p><a href="https://www.curseforge.com/minecraft/mc-mods/carpet-variants"><img src="https://i.imgur.com/G1XpmL4.png" alt="carpet-variants"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/copper-deco"><img src="https://i.postimg.cc/8c2kJqYK/copperdeco125.png" alt="copper-deco"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/mob-loot-variants"><img src="https://i.imgur.com/n1X16BM.png" alt="mob-loot-variants"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/better-block-sounds-fork"><img src="https://i.imgur.com/epM9STT.png" alt="better-block-sounds-fork"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/slime-overhaul"><img src="https://i.postimg.cc/7LPXcWkr/so-logo-mini.png" alt="slime-overhaul"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/polyglot"><img src="https://i.postimg.cc/d3RCh0RZ/polyglot-mini.jpg" alt="polyglot"></a> <a href="https://www.curseforge.com/hytale/mods/weapon-mastery"><img src="https://i.postimg.cc/C1fM4HHC/WM125.jpg" alt="weapon-mastery"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/big-water"><img src="https://i.postimg.cc/NMB0gG5S/icon.png" alt="bigwater"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/tooltipfix-modern"><img src="https://i.postimg.cc/6qSwj7h9/637375641204961499.jpg" alt="tooltipfixmodern"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/geotagged-screenshots-modern"><img src="https://i.postimg.cc/Hk1LqTBC/638380104633127064-125.png" alt="geotagged-screenshots-modern"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/ad-astra-emi-compat"><img src="https://i.postimg.cc/RFhC7hVf/Ad-Astra-EMI-Compat-logo-125.png" alt="ad-astra-emi-compat"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/cobblemon-raid-den-icons"><img src="https://i.postimg.cc/fywpGqft/cri.png" alt="cobblemon-raid-den-icons"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/cobblemon-pokedex-network"><img src="https://i.postimg.cc/pLhfzVGZ/cpn.png" alt="cobblemon-pokedex-network"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/cobblemon-streamer-mode"><img src="https://i.postimg.cc/8zX55R0Q/csm.png" alt="cobblemon-streamer-mode"></a></p>
