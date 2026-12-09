@@ -1,9 +1,9 @@
-name: Build NeoForge 26.3
+name: Build NeoForge 26.4
 on:
   push:
-    branches: [26.3-neo]
+    branches: [26.4-neo]
   pull_request:
-    branches: [26.3-neo]
+    branches: [26.4-neo]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,5 +20,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: bbsf-neoforge-26.3
+          name: bbsf-neoforge-26.4
           path: build/libs/*.jar
