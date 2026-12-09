@@ -1,10 +1,10 @@
-# Sound configuration (Fabric 26.3)
+# Sound configuration (Fabric 26.4)
 
 Better Block Sounds Fork works without YACL or Mod Menu. On the first launch it creates `config/bbsf/sounds.json` using the bundled sound definitions and block-tag rules.
 
 ## In-game editor
 
-Install YetAnotherConfigLib **3.9.7+26.3-fabric** and Mod Menu **21.0.0** to use the **Configure** button in Mod Menu. Both mods are optional; BBSF runs without either, using manual JSON editing. The former `/bbsf config` command has been removed.
+Install YetAnotherConfigLib **3.9.12+26.4-fabric** and Mod Menu **22.0.0-beta.1** to use the **Configure** button in Mod Menu. Both mods are optional; BBSF runs without either, using manual JSON editing. The former `/bbsf config` command has been removed.
 
 The editor has four tabs:
 
@@ -53,6 +53,6 @@ After changing the JSON externally, run the client-side command `/bbsf reload` o
 
 ## Defaults and compatibility
 
-The bundled `assets/bbsf/default_sounds.json` contains the original rules and sound-type definitions. When the user's JSON is created, the `vanilla` presets are expanded to explicit volume, pitch and registered sound IDs from Minecraft 1.21.1.
+The bundled `assets/bbsf/default_sounds.json` contains the original rules and sound-type definitions. When the user's JSON is created, the `vanilla` presets are expanded to explicit volume, pitch and registered sound IDs from Minecraft 26.4.
 
 The existing `data/bbsf/tags/block/*.json` files are unchanged. Sound events must refer to registered sound IDs. The client can use this mod without installing it on the server.
